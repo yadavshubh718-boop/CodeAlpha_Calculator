@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator | CodeAlpha</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .calculator {
+      background: #1a1212;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 300px;
+    }
+    .screen {
+      width: 100%;
+      height: 60px;
+      text-align: right;
+      border: none;
+      outline: none;
+      padding: 5px;
+      font-size: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      background: #7bd7f3;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      padding: 20px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #e4e4e4;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #d1d1d1;
+    }
+    .operator {
+      background: #0077ff;
+      color: white;
+    }
+    .operator:hover {
+      background: #005ec2;
+    }
+    .equal {
+      grid-column: span 2;
+      background: #28a745;
+      color: white;
+    }
+    .equal:hover {
+      background: #1e7c31;
+    }
+    .clear {
+      background: #dc3545;
+      color: white;
+    }
+    .clear:hover {
+      background: #b02a37;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" class="screen" id="screen" disabled>
+    <div class="buttons">
+      <button class="clear">C</button>
+      <button>/</button>
+      <button>*</button>
+      <button>-</button>
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="operator">+</button>
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button>.</button>
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button>%</button>
+      
+      <button>00</button>
+      <button>0</button>
+      <button class="equal">=</button>
+    </div>
+  </div>
+
+  <script>
+    const screen = document.getElementById("screen");
+    const buttons = document.querySelectorAll("button");
+    let expression = "";
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.textContent === "C") {
+          expression = "";
+          screen.value = "";
+        } else if (btn.textContent === "=") {
+          try {
+            expression = eval(expression);
+            screen.value = expression;
+          } catch {
+            screen.value = "Error";
+          }
+        } else {
+          expression += btn.textContent;
+          screen.value = expression;
+        }
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((/[0-9+\-*/.]/).test(e.key)) {
+        expression += e.key;
+        screen.value = expression;
+      } else if (e.key === "Enter") {
+        try {
+          expression = eval(expression);
+          screen.value = expression;
+        } catch {
+          screen.value = "Error";
+        }
+      } else if (e.key === "Backspace") {
+        expression = expression.slice(0, -1);
+        screen.value = expression;
+      } else if (e.key.toLowerCase() === "c") {
+        expression = "";
+        screen.value = "";
+      }
+    });
+  </script>
+</body>
+</html>
